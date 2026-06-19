@@ -125,11 +125,15 @@ async def get_contact(message: Message, state: FSMContext, bot: Bot):
 
 
 async def main():
+    print("=== DETALKA BOT STARTING ===")
+    print("BOT_TOKEN exists:", bool(BOT_TOKEN))
+    print("ADMIN_ID:", ADMIN_ID)
+
     if not BOT_TOKEN:
-        raise RuntimeError("BOT_TOKEN не найден в .env")
+        raise RuntimeError("BOT_TOKEN не найден")
 
     if not ADMIN_ID:
-        raise RuntimeError("ADMIN_ID не найден в .env")
+        raise RuntimeError("ADMIN_ID не найден")
 
     bot = Bot(token=BOT_TOKEN)
     await dp.start_polling(bot)
