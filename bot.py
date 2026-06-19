@@ -136,6 +136,11 @@ async def main():
         raise RuntimeError("ADMIN_ID не найден")
 
     bot = Bot(token=BOT_TOKEN)
+
+    me = await bot.get_me()
+    print("BOT USERNAME:", me.username)
+
+    print("START POLLING...")
     await dp.start_polling(bot)
 
 
